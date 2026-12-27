@@ -27,7 +27,7 @@ GODOT --headless --path PROJECT --import
 GODOT --headless --path PROJECT --script res://test_camera.gd -- FULL/PATH/parity.json
 ```
 
-The last one proves that the GDScript and Godot itself give the same numbers as the Python. Put a time limit on every Godot call you run from a terminal.
+The last one proves that the GDScript and Godot itself give the same numbers as the Python. Put a time limit on every Godot call you run from a terminal, and give the first `--import` **at least 120 seconds**: it prepares the whole project, and on a slower computer that takes a while. On a laptop with an entry-level graphics card it took 52 seconds alone, and passed 60 with other work going on at the same time. Run one Godot at a time: with three open, one complained that it was "Unable to create shader cache directory", and the message went away when they ran one by one.
 
 ## One shot, no file
 
