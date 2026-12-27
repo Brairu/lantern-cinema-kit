@@ -1,0 +1,14 @@
+{
+  "name": "lantern-cinema-kit",
+  "description": "Skills for turning a written scene into film.",
+  "owner": {
+    "name": "Brairu"
+  },
+  "plugins": [
+    {
+      "name": "lantern-cinema-kit",
+      "source": "./",
+      "description": "From a written scene to the screen: shot lists, exact cameras in Godot 4, light, cuts, sound and music."
+    }
+  ]
+}

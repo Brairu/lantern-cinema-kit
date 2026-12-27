@@ -1,0 +1,13 @@
+{
+  "name": "lantern-cinema-kit",
+  "displayName": "Lantern Cinema Kit",
+  "version": "1.0.0",
+  "description": "Skills for turning a written scene into film: shots, exact cameras in Godot 4 checked before you record, light, cuts, sound and music.",
+  "author": {
+    "name": "Brairu"
+  },
+  "homepage": "https://github.com/Brairu/lantern-cinema-kit",
+  "repository": "https://github.com/Brairu/lantern-cinema-kit",
+  "license": "MIT",
+  "keywords": ["cinematography", "camera", "godot", "shot-list", "editing", "sound-design", "music", "animation", "short-film", "vertical-video"]
+}
