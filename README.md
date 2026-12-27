@@ -1,6 +1,6 @@
 # Lantern Cinema Kit
 
-Skills for Claude, for people who have a scene on paper and want to see it on a screen. Shots, cameras, cuts, light, sound and music, for animation, game scenes and short films of any genre.
+Skills for AI coding agents, such as Claude Code, OpenCode, Codex and Gemini CLI, for people who have a scene on paper and want to see it on a screen. Shots, cameras, cuts, light, sound and music, for animation, game scenes and short films of any genre.
 
 **Never directed anything?** Say: *"I have this scene. What do I film first?"*
 
@@ -10,7 +10,7 @@ Skills for Claude, for people who have a scene on paper and want to see it on a 
 | **godot-cinema-director** | Turns "a close-up, a little to the side" into an exact camera, and checks the whole scene before you record | you film scenes in Godot 4 |
 | **story-sound** | Decides what is heard, how loud and when, and plans the music | the scene feels empty, a sound is louder than the others, or the music doesn't fit |
 
-You don't need to call them by name. Ask for what you want, and Claude picks the skill.
+You don't need to call them by name. Ask for what you want, and the AI picks the skill.
 
 ## Install
 
@@ -30,7 +30,36 @@ claude plugin install lantern-cinema-kit@lantern-cinema-kit
 
 To try it from a folder or a zip without installing: `claude --plugin-dir ./lantern-cinema-kit.zip`
 
-**What you need.** The scripts use Python 3. The PNG shot sheet and the contrast check also need Pillow (the SVG sheet doesn't), and the loudness check needs FFmpeg. The camera files are for Godot 4. The advice works without any of them.
+### In OpenCode, Codex, Gemini CLI, Qwen Code, Antigravity, Copilot CLI or Cursor
+
+```
+git clone https://github.com/Brairu/lantern-cinema-kit
+python lantern-cinema-kit/install.py opencode
+```
+
+Change `opencode` to `codex`, `gemini`, `qwen`, `antigravity`, `copilot` or `cursor`. Add `--project path/to/folder` to install in one project only, and `--dry-run` to see what it would do. It never overwrites a file of yours unless you say `--replace`, which is also how you update.
+
+No Python? Copy the folders inside `skills` to `.agents/skills`, in your project or in your home folder. All of these programs read it, and so do many others.
+
+### Which programs, and how sure we are
+
+| Program | Skills | How we know |
+|---|---|---|
+| Claude Code | yes | made and used in it |
+| OpenCode 1.19, Codex 0.180, Gemini CLI 0.74, Qwen Code 0.32 | yes | installed and run in December 2026, with a stand-in for the AI: the program found the skills and offered them to the model |
+| Antigravity, Copilot CLI, Cursor (now Grok Build) | should | follows their documentation, not tried yet |
+| Others that read `.agents/skills` | should | use `install.py other` |
+| A plain chat, such as the ChatGPT or DeepSeek site | by hand | paste the text of a `SKILL.md` at the start of the chat |
+
+If you try one of the "should", tell us in an issue.
+
+### With any model
+
+DeepSeek, GLM, Kimi, Llama and Qwen are models, not programs: you choose them inside one of the programs above, or run them on your own computer. Nothing here asks for a model by name. The skills were written and compared on Claude. Other models haven't been judged yet, and a small one may follow fewer of the rules.
+
+### What you need
+
+The scripts use Python 3. The PNG shot sheet and the contrast check also need Pillow (the SVG sheet doesn't), and the loudness check needs FFmpeg. The camera files are for Godot 4. The advice works without any of them.
 
 ## The skills
 
@@ -65,13 +94,13 @@ The place underneath, steps that change with the floor and the shoe, breath, the
 
 ## Make it yours
 
-Rules are marked as checked, convention or taste. Taste is ours, and you should change it: put your own rules in your project's `CLAUDE.md`, and they win over the skills. In the camera skill, every limit is in one table at the top of `check_scene.py`.
+Rules are marked as checked, convention or taste. Taste is ours, and you should change it: put your own rules in your project's instructions file (`AGENTS.md`, `CLAUDE.md` or `GEMINI.md`, depending on the program), and they win over the skills. In the camera skill, every limit is in one table at the top of `check_scene.py`.
 
 ## Known limits
 
 - **The camera math in Python has 85 tests, all passing. The Godot files haven't been run since they were translated.** They are a renamed copy of a version checked in Godot 4.8. Run `test_camera.gd` once (see [`references/godot.md`](skills/godot-cinema-director/references/godot.md)), and tell us if anything fails.
 - The checker sees standing people and boxes. It doesn't see beauty: look at the sheet.
-- Claude can't listen to your mix. It can measure loudness and tell you what to listen for.
+- The AI can't listen to your mix. It can measure loudness and tell you what to listen for.
 
 ## Credits
 
